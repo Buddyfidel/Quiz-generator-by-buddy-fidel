@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes to Quiz Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Notes to Quiz Generator</h1>
+      <p>Paste your study notes below to automatically generate a practice quiz.</p>
+    </header>
+
+    <!-- Notes Input Section -->
+    <section id="input-section" class="card">
+      <textarea 
+        id="notes-input" 
+        rows="8" 
+        placeholder="Paste your notes here... (Tip: Clear, factual sentences work best. Example: Photosynthesis is the process by which plants convert light energy into chemical energy.)"
+      ></textarea>
+      
+      <div class="controls">
+        <label for="quiz-type">Question Style:</label>
+        <select id="quiz-type">
+          <option value="mcq">Multiple Choice</option>
+          <option value="fill">Fill in the Blank</option>
+        </select>
+        <button id="generate-btn">Generate Quiz</button>
+      </div>
+      <p id="error-msg" class="error hidden"></p>
+    </section>
+
+    <!-- Quiz Display Section -->
+    <section id="quiz-section" class="card hidden">
+      <div class="quiz-header">
+        <h2>Your Practice Quiz</h2>
+        <button id="reset-btn" class="secondary-btn">Edit Notes</button>
+      </div>
+      <div id="quiz-container"></div>
+      <button id="submit-btn">Submit Answers</button>
+    </section>
+
+    <!-- Score Results Section -->
+    <section id="result-section" class="card hidden">
+      <h2>Quiz Results</h2>
+      <p id="score-text"></p>
+      <button id="retry-btn">Try Again</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
